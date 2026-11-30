@@ -80,9 +80,9 @@ A Helm chart for version-checker
 | topologySpreadConstraints | list | `[]` | Set topologySpreadConstraints |
 | versionChecker.imageCacheTimeout | string | `"30m"` | How long to hold on to image tags and their versions |
 | versionChecker.logLevel | string | `"info"` | Configure version-checkers logging, valid options are: debug, info, warn, error, fatal, panic |
-| versionChecker.maxConcurrentRequestsPerHost | int | `8` | Maximum number of simultaneous requests to a single registry host |
-| versionChecker.maxRateLimitBackoffPerHost | string | `"10m"` | Maximum effective backoff applied to a registry host after it rate limits requests |
-| versionChecker.maxRateLimitWaitPerHost | string | `"5s"` | Maximum time a lookup may wait for a single registry host before being retried later |
+| versionChecker.maxConcurrentRequestsPerHost | int | `8` | Maximum number of simultaneous requests to a single registry host. Other hosts are unaffected when one registry is rate limited. |
+| versionChecker.maxRateLimitBackoffPerHost | string | `"10m"` | Maximum effective backoff applied to a registry host after it rate limits requests. |
+| versionChecker.maxRateLimitWaitPerHost | string | `"5s"` | Maximum time a lookup may wait for a single registry host (for a backoff to elapse or for a concurrency slot) before being rejected and retried on the next reconcile. |
 | versionChecker.metricsServingAddress | string | `"0.0.0.0:8080"` | Port/interface to which version-checker should bind too |
 | versionChecker.testAllContainers | bool | `true` | Enable/Disable the requirement for an enable.version-checker.io annotation on pods. |
 
